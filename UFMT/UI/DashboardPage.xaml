@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="UFMT.UI.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <ScrollViewer>
+        <StackPanel Padding="36" Spacing="24">
+            <StackPanel Spacing="6">
+                <TextBlock Text="EVO AUTO PORTER" FontSize="32" FontWeight="Bold"/>
+                <TextBlock Text="Fortnite cosmetic porting workspace" FontSize="16" Opacity="0.72"/>
+            </StackPanel>
+            <Border Background="#20242D" CornerRadius="12" Padding="22">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="PORTING WORKSPACE" FontSize="12" FontWeight="SemiBold" Opacity="0.7"/>
+                    <TextBlock Text="Build your cosmetic package" FontSize="24" FontWeight="SemiBold"/>
+                    <TextBlock Text="Choose a workflow below. Each exporter uses UFMT's existing Unreal import, cook, asset-registry and PAK pipeline." TextWrapping="Wrap" Opacity="0.8"/>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Content="Open Skins" Click="OpenSkins_Click" HorizontalAlignment="Stretch"/>
+                        <Button Grid.Column="1" Content="Open Pickaxes" Click="OpenPickaxes_Click" HorizontalAlignment="Stretch"/>
+                        <Button Grid.Column="2" Content="Open Emotes" Click="OpenEmotes_Click" HorizontalAlignment="Stretch"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <TextBlock Text="ENVIRONMENT READINESS" FontSize="20" FontWeight="SemiBold"/>
+            <Border Background="#20242D" CornerRadius="12" Padding="18">
+                <StackPanel Spacing="10">
+                    <TextBlock x:Name="ReadinessSummary" FontSize="16" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="ProjectStatus" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="UnrealStatus" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="VersionStatus" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="OutputStatus" TextWrapping="Wrap"/>
+                    <Button Content="Refresh checks" Click="Refresh_Click" HorizontalAlignment="Left"/>
+                </StackPanel>
+            </Border>
+            <TextBlock Text="VERSION ADAPTERS" FontSize="20" FontWeight="SemiBold"/>
+            <Border Background="#20242D" CornerRadius="12" Padding="18">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Fortnite profiles included in this UFMT build" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="FortniteVersionsText" TextWrapping="Wrap"/>
+                    <TextBlock Text="Unreal Engine profiles included in this UFMT build" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                    <TextBlock x:Name="UnrealVersionsText" TextWrapping="Wrap"/>
+                    <TextBlock Text="These are the versions registered by the source code. A listed profile is not a guarantee that every asset or cosmetic is compatible; validate the generated package in the target build." TextWrapping="Wrap" Opacity="0.7" FontSize="12"/>
+                </StackPanel>
+            </Border>
+            <TextBlock Text="PACKAGE MANAGEMENT" FontSize="20" FontWeight="SemiBold"/>
+            <Border Background="#20242D" CornerRadius="12" Padding="18">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Use Bundler to combine compatible PAK files into one package." TextWrapping="Wrap"/>
+                    <Button Content="Open PAK Bundler" Click="OpenBundler_Click" HorizontalAlignment="Left"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
