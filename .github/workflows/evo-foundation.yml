@@ -1,0 +1,18 @@
+name: EVO foundation build
+on:
+  push:
+    branches: [evo/phase-1-foundation]
+  pull_request:
+    branches: [main]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore
+        run: dotnet restore EVO-AUTO-PORTER.sln
+      - name: Build
+        run: dotnet build EVO-AUTO-PORTER.sln --configuration Release --no-restore
