@@ -3,6 +3,7 @@ using EVO.AutoPorter.Core.Interfaces;
 using EVO.AutoPorter.Core.Models;
 using EVO.AutoPorter.Infrastructure.Compatibility;
 using EVO.AutoPorter.Infrastructure.Database;
+using EVO.AutoPorter.Infrastructure.Storage;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -23,6 +24,7 @@ public partial class App : Application
   {
    services.AddDbContextFactory<AutoPorterDbContext>(options => options.UseSqlite($"Data Source={Path.Combine(data, "evo-assets.db")}"));
    services.AddSingleton<IAssetLibrary, SqliteAssetLibrary>();
+   services.AddSingleton<IAssetFolderIndexer, AssetFolderIndexer>();
    services.AddSingleton<IVersionRegistry>(_ =>
    {
     var registry = new VersionRegistry();
