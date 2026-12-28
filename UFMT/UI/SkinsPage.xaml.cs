@@ -452,7 +452,10 @@ namespace UFMT.UI
 
             if (!assetCreator.CreateRequiredAssets()) return;
 
-            U4Pak.Pack(outputFnGamePath, Path.Combine(Path.GetDirectoryName(outputFnGamePath), $"z_{exportSkin.Codename}.pak"));
+            string pakPath = Path.Combine(Path.GetDirectoryName(outputFnGamePath), $"z_{exportSkin.Codename}.pak");
+            U4Pak.Pack(outputFnGamePath, pakPath);
+            EvoExportManifestWriter.Write(pakPath, "Skin", exportSkin.Codename, exportSkin.Name, exportSkin.Description,
+                exportSkin.Rarity, exportSkin.Series, fnVer.Name, ueVer.Name);
             Log.Success("Your custom skin is ready! Check the output folder");
         }
 
