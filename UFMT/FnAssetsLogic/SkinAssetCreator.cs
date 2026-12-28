@@ -413,9 +413,7 @@ namespace UFMT.FnAssetsLogic
                 AssetCreatorHelper.RemovePropertyInExportByPropertyName(exportData, "Rarity");
             else
             {
-                string rarityCodename = _rarity == "Unattainable (Impossible T7)" ? "Unattainable" : _rarity;
-                if (_fnVer.Name == "8.51" || _fnVer.Name == "9.10" || _fnVer.Name == "9.41")
-                    rarityCodename = AssetCreatorHelper.RarityCodenames.GetValueOrDefault(_rarity);
+                string rarityCodename = AssetCreatorHelper.ResolveRarityCodename(_rarity, _fnVer);
 
                 AssetCreatorHelper.ReplaceExportPropertyValueByName(exportData, "Rarity", $"EFortRarity::{rarityCodename}");
             }
