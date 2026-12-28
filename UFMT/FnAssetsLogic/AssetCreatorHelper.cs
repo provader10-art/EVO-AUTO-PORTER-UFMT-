@@ -29,6 +29,27 @@ namespace UFMT.FnAssetsLogic
             { "Unattainable (Impossible T7)", "Epic" }
         };
 
+        internal static string ResolveRarityCodename(string rarity, FnVersion fnVersion)
+        {
+            if (rarity == "Unattainable (Impossible T7)") return "Unattainable";
+
+            // Custom EVO rarities must resolve to their configured Unreal enum codename
+            // on every supported Fortnite version, not only legacy enum layouts.
+            foreach (var customRarity in EvoMetadataProfiles.GetRarities())
+            {
+                if (string.Equals(customRarity.Name, rarity, StringComparison.OrdinalIgnoreCase))
+                    return customRarity.QualityCodename;
+            }
+
+            bool usesLegacyRarityNames = fnVersion != null &&
+                (fnVersion.Name == "8.51" || fnVersion.Name == "9.10" || fnVersion.Name == "9.41");
+
+            if (usesLegacyRarityNames && RarityCodenames.TryGetValue(rarity, out string legacyCodename))
+                return legacyCodename;
+
+            return rarity;
+        }
+
         internal static void CreateTemplateFile(string resourceTemplateFolderPath, string uassetTemplateName, string uassetTargetPath, FnVersion fnVer, 
         string templateAssetType, bool createUexp=true)
         {
