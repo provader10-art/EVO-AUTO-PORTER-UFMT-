@@ -16,6 +16,8 @@ namespace UFMT.FnAssetsLogic
         {"Marvel Series", "MarvelSeries"}, {"Shadow Series", "ShadowSeries"},  {"Slurp Series", "SlurpSeries"},
         {"Test Series", "FakeToken_FDS_Series"}, {"Anual Pass Series", "2020AnnualPassSeries"}};
 
+        static AssetCreatorHelper() => EvoMetadataProfiles.Apply(SeriesCodenames, RarityCodenames);
+
         internal static readonly Dictionary<string, string> RarityCodenames = new()
         {
             { "Common", "Handmade" },
