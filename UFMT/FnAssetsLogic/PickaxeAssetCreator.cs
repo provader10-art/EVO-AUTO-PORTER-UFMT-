@@ -40,11 +40,6 @@ namespace UFMT.FnAssetsLogic
         private readonly string[] _impactSoundWaves;
         private readonly string[] _readySoundWaves;
         private readonly string[] _swingSoundWaves;
-        private static Dictionary<string, string> SeriesCodenames = new(){ {"Dark Series", "CUBESeries"}, { "Star Wars Series", "ColumbusSeries" },
-        {"Icon Series", "CreatorCollabSeries"}, {"DC Series", "DCUSeries"}, {"Frozen Series", "FrozenSeries" }, {"Lava Series", "LavaSeries"},
-        {"Marvel Series", "MarvelSeries"}, {"Shadow Series", "ShadowSeries"},  {"Slurp Series", "SlurpSeries"},
-        {"Test Series", "FakeToken_FDS_Series"}, {"Anual Pass Series", "2020AnnualPassSeries"}};
-
         private static string[] OnehandedSwingNames = ["Scythe1H_Combo_M", "Scythe1H_RTI1_CMM", "Scythe1H_RTI2_CMM", "Scythe1H_RTI3_CMM", "Scythe1H_RTI4_CMM",
         "Scythe1H_Swing1_CMM", "Scythe1H_Swing2_CMM", "Scythe1H_Swing3_CMM", "Scythe1H_Swing4_CMM", "Sword_Bounce1"];
         private static string[] OnehandedEquipNames = ["Tapas1H_equip", "Tapas1H_equip_M"];
@@ -498,10 +493,8 @@ namespace UFMT.FnAssetsLogic
                 //Removes the rarity property since no rarity is equal to uncommon in Fn
                 if (_rarity == "Uncommon") AssetCreatorHelper.RemovePropertyInExportByPropertyName(exportData, "Rarity"); 
 
-                else if (_rarity == "Unattainable (Impossible T7)") AssetCreatorHelper.ReplaceExportPropertyValueByName(exportData, "Rarity", 
-                "EFortRarity::Unattainable");
-
-                else AssetCreatorHelper.ReplaceExportPropertyValueByName(exportData, "Rarity", $"EFortRarity::{_rarity}");
+                else AssetCreatorHelper.ReplaceExportPropertyValueByName(exportData, "Rarity",
+                    $"EFortRarity::{AssetCreatorHelper.ResolveRarityCodename(_rarity, _fnVer)}");
 
                 if ((_fnVer.Name == "8.51" || _fnVer.Name == "9.10" || _fnVer.Name == "9.41") && _rarity != "Uncommon")
                 {
@@ -549,10 +542,8 @@ namespace UFMT.FnAssetsLogic
                 //Removes the rarity property since no rarity is equal to uncommon in Fn
                 if (_rarity == "Uncommon") AssetCreatorHelper.RemovePropertyInExportByPropertyName(exportData, "Rarity");
 
-                else if (_rarity == "Unattainable (Impossible T7)") AssetCreatorHelper.ReplaceExportPropertyValueByName(exportData, "Rarity",
-                "EFortRarity::Unattainable");
-
-                else AssetCreatorHelper.ReplaceExportPropertyValueByName(exportData, "Rarity", $"EFortRarity::{_rarity}");
+                else AssetCreatorHelper.ReplaceExportPropertyValueByName(exportData, "Rarity",
+                    $"EFortRarity::{AssetCreatorHelper.ResolveRarityCodename(_rarity, _fnVer)}");
 
                 if ((_fnVer.Name == "8.51" || _fnVer.Name == "9.10" || _fnVer.Name == "9.41") && _rarity != "Uncommon")
                 {
