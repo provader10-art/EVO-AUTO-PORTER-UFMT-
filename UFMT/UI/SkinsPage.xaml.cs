@@ -83,6 +83,9 @@ namespace UFMT.UI
         public SkinsPage()
         {
             InitializeComponent();
+            foreach (var customRarity in EvoMetadataProfiles.GetRarities())
+                if (!rarityComboBox.Items.Contains(customRarity.Name))
+                    rarityComboBox.Items.Add(customRarity.Name);
             RenderButton.Visibility = App.Settings.AutomaticPreviewRendering ? Visibility.Collapsed : Visibility.Visible;
             CurrentFnVersion = FnVersionsData.FnVersions.GetValueOrDefault(App.Settings.FnVersion);
             CurrentUeVersion = UeVersionsData.UeVersions.GetValueOrDefault(App.Settings.UeVersion);
