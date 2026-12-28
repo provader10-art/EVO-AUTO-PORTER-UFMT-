@@ -16,6 +16,7 @@ namespace UFMT.UI
             FortniteVersionsText.Text = string.Join("  •  ", FnVersionsData.FnVersions.Keys.OrderByDescending(v => v));
             UnrealVersionsText.Text = string.Join("  •  ", UeVersionsData.UeVersions.Keys.OrderByDescending(v => v));
             RefreshReadiness();
+            RefreshCustomMetadata();
         }
 
         private void RefreshReadiness()
@@ -36,6 +37,34 @@ namespace UFMT.UI
         }
 
         private void Refresh_Click(object sender, RoutedEventArgs e) => RefreshReadiness();
+
+        private void RefreshCustomMetadata()
+        {
+            CustomSeriesList.Text = string.Join(Environment.NewLine, EvoMetadataProfiles.GetSeries().Select(x => $"• {x.Name} → {x.Codename}"));
+            CustomRarityList.Text = string.Join(Environment.NewLine, EvoMetadataProfiles.GetRarities().Select(x => $"• {x.Name} → {x.QualityCodename} ({x.ColorHex})"));
+        }
+
+        private void AddSeries_Click(object sender, RoutedEventArgs e)
+        {
+            if (EvoMetadataProfiles.AddSeries(SeriesNameBox.Text, SeriesCodenameBox.Text, out string error))
+            {
+                SeriesFeedback.Text = "Saved. Restart the application before using this mapping in an export.";
+                SeriesNameBox.Text = SeriesCodenameBox.Text = "";
+                RefreshCustomMetadata();
+            }
+            else SeriesFeedback.Text = error;
+        }
+
+        private void AddRarity_Click(object sender, RoutedEventArgs e)
+        {
+            if (EvoMetadataProfiles.AddRarity(RarityNameBox.Text, RarityCodenameBox.Text, RarityColorBox.Text, out string error))
+            {
+                RarityFeedback.Text = "Saved. Restart the application before using this mapping in an export.";
+                RarityNameBox.Text = RarityCodenameBox.Text = "";
+                RefreshCustomMetadata();
+            }
+            else RarityFeedback.Text = error;
+        }
         private void OpenSkins_Click(object sender, RoutedEventArgs e) => OpenPage(typeof(SkinsPage), "SkinsPage");
         private void OpenPickaxes_Click(object sender, RoutedEventArgs e) => OpenPage(typeof(PickaxesPage), "PickaxesPage");
         private void OpenEmotes_Click(object sender, RoutedEventArgs e) => OpenPage(typeof(EmotesPage), "EmotesPage");
