@@ -46,6 +46,28 @@
                     <TextBlock Text="These are the versions registered by the source code. A listed profile is not a guarantee that every asset or cosmetic is compatible; validate the generated package in the target build." TextWrapping="Wrap" Opacity="0.7" FontSize="12"/>
                 </StackPanel>
             </Border>
+            <TextBlock Text="CUSTOM SERIES &amp; RARITIES" FontSize="20" FontWeight="SemiBold"/>
+            <Border Background="#20242D" CornerRadius="12" Padding="18">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Custom Series" FontSize="16" FontWeight="SemiBold"/>
+                    <TextBlock Text="Create a display name such as EVO SERIES and map it to a Fortnite series codename supported by the target build." TextWrapping="Wrap" Opacity="0.75"/>
+                    <TextBox x:Name="SeriesNameBox" Header="Display name" PlaceholderText="EVO SERIES"/>
+                    <TextBox x:Name="SeriesCodenameBox" Header="Fortnite series codename" PlaceholderText="CreatorCollabSeries"/>
+                    <Button Content="Save custom series" Click="AddSeries_Click" HorizontalAlignment="Left"/>
+                    <TextBlock x:Name="SeriesFeedback" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="CustomSeriesList" TextWrapping="Wrap" Opacity="0.75"/>
+                    <Divider/>
+                    <TextBlock Text="Custom Rarity" FontSize="16" FontWeight="SemiBold"/>
+                    <TextBlock Text="The display name maps to an existing Unreal/Fortnite quality enum. The color is stored as EVO metadata for the rarity UI and future visual integrations." TextWrapping="Wrap" Opacity="0.75"/>
+                    <TextBox x:Name="RarityNameBox" Header="Display name" PlaceholderText="EVO SERIES"/>
+                    <TextBox x:Name="RarityCodenameBox" Header="Quality enum codename" PlaceholderText="Elegant"/>
+                    <TextBox x:Name="RarityColorBox" Header="Color (hex)" Text="#7657E8"/>
+                    <Button Content="Save custom rarity" Click="AddRarity_Click" HorizontalAlignment="Left"/>
+                    <TextBlock x:Name="RarityFeedback" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="CustomRarityList" TextWrapping="Wrap" Opacity="0.75"/>
+                    <TextBlock Text="Custom mappings are saved locally in your UFMT settings. Use enum codenames valid for your target Fortnite build; unsupported codenames can produce invalid assets." TextWrapping="Wrap" Opacity="0.7" FontSize="12"/>
+                </StackPanel>
+            </Border>
             <TextBlock Text="PACKAGE MANAGEMENT" FontSize="20" FontWeight="SemiBold"/>
             <Border Background="#20242D" CornerRadius="12" Padding="18">
                 <StackPanel Spacing="8">
