@@ -373,7 +373,10 @@ namespace UFMT.UI
 
                 assetCreator.CreateRequiredAssets();
 
-                U4Pak.Pack(outputFnGamePath, Path.Combine(Path.GetDirectoryName(outputFnGamePath), $"z_{exportPickaxe.Codename}.pak"));
+                string pakPath = Path.Combine(Path.GetDirectoryName(outputFnGamePath), $"z_{exportPickaxe.Codename}.pak");
+                U4Pak.Pack(outputFnGamePath, pakPath);
+                EvoExportManifestWriter.Write(pakPath, "Pickaxe", exportPickaxe.Codename, exportPickaxe.Name, exportPickaxe.Description,
+                    exportPickaxe.Rarity, exportPickaxe.Series, currentFnVersion.Name, currentUeVersion.Name);
                 Log.Success("Your custom pickaxe is ready! Check the output folder");
             }
             catch (Exception ex)
