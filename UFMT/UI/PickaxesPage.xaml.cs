@@ -74,6 +74,9 @@ namespace UFMT.UI
         public PickaxesPage()
         {
             InitializeComponent();
+            foreach (var customRarity in EvoMetadataProfiles.GetRarities())
+                if (!rarityComboBox.Items.Contains(customRarity.Name))
+                    rarityComboBox.Items.Add(customRarity.Name);
             CurrentFnVersion = FnVersionsData.FnVersions.GetValueOrDefault(App.Settings.FnVersion);
             CurrentUeVersion = UeVersionsData.UeVersions.GetValueOrDefault(App.Settings.UeVersion);
 
