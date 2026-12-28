@@ -56,7 +56,7 @@
                     <Button Content="Save custom series" Click="AddSeries_Click" HorizontalAlignment="Left"/>
                     <TextBlock x:Name="SeriesFeedback" TextWrapping="Wrap"/>
                     <TextBlock x:Name="CustomSeriesList" TextWrapping="Wrap" Opacity="0.75"/>
-                    <Divider/>
+                    <Border Height="1" Background="#404653"/>
                     <TextBlock Text="Custom Rarity" FontSize="16" FontWeight="SemiBold"/>
                     <TextBlock Text="The display name maps to an existing Unreal/Fortnite quality enum. The color is stored as EVO metadata for the rarity UI and future visual integrations." TextWrapping="Wrap" Opacity="0.75"/>
                     <TextBox x:Name="RarityNameBox" Header="Display name" PlaceholderText="EVO SERIES"/>
