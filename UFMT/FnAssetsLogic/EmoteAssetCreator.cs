@@ -267,20 +267,12 @@ namespace UFMT.FnAssetsLogic
             export0.Data.RemoveAt(7); //Removes gameplay tags
 
             var rarityProperty = (EnumPropertyData)export0["Rarity"];
-            rarityProperty.Value.Value.Value = $"EFortRarity::{rarity}";
+            rarityProperty.Value.Value.Value = $"EFortRarity::{AssetCreatorHelper.ResolveRarityCodename(rarity, fnVersion)}";
             if (rarity == "Uncommon") export0.Data.RemoveAt(3); //Removes the rarity property since no rarity is equal to uncommon in fn
             else if (rarity == "Unattainable (Impossible T7)") rarityProperty.Value.Value.Value = $"EFortRarity::Unattainable";
             if ((fnVersion.Name == "8.51" || fnVersion.Name == "9.10" || fnVersion.Name == "9.41") && rarity != "Uncommon")
             {
-                string rarityCodename = "";
-                if (rarity == "Common") rarityCodename = "Handmade";
-                else if (rarity == "Rare") rarityCodename = "Sturdy";
-                else if (rarity == "Epic") rarityCodename = "Quality";
-                else if (rarity == "Legendary") rarityCodename = "Fine";
-                else if (rarity == "Mythic") rarityCodename = "Elegant";
-                else if (rarity == "Transcendent") rarityCodename = "Masterwork";
-                else if (rarity == "Unattainable (Impossible T7)") rarityCodename = "Epic";
-                rarityProperty.Value.Value.Value = $"EFortRarity::{rarityCodename}";
+                rarityProperty.Value.Value.Value = $"EFortRarity::{AssetCreatorHelper.ResolveRarityCodename(rarity, fnVersion)}";
             }
 
             Console.WriteLine($"Changed the Rarity in {eid} to {rarity}");
