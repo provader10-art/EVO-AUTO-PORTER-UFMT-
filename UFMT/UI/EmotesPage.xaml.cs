@@ -510,7 +510,10 @@ namespace UFMT.UI
                 emoteUsesIntro, (float)exportEmote.LoopSoundStartTime);
                 EmoteAssetCreator.CreateEid(outputFnGamePath, currentFnVersion, currentUeVersion, ueEmotesPackagePath, exportEmote.Codename,
                 exportEmote.EID, exportEmote.Name, exportEmote.Description, exportEmote.Rarity, exportEmote.Series);
-                U4Pak.Pack(outputFnGamePath, Path.Combine(Path.GetDirectoryName(outputFnGamePath), $"z_{exportEmote.Codename}.pak"));
+                string pakPath = Path.Combine(Path.GetDirectoryName(outputFnGamePath), $"z_{exportEmote.Codename}.pak");
+                U4Pak.Pack(outputFnGamePath, pakPath);
+                EvoExportManifestWriter.Write(pakPath, "Emote", exportEmote.Codename, exportEmote.Name, exportEmote.Description,
+                    exportEmote.Rarity, exportEmote.Series, currentFnVersion.Name, currentUeVersion.Name);
 
                 Log.Success("Your custom emote is ready! Check the output folder");
             }
