@@ -34,6 +34,7 @@ namespace UFMT
         private readonly Random _rng = new();
         private static readonly Dictionary<string, Type> PageMap = new()
         {
+            ["DashboardPage"] = typeof(DashboardPage),
             ["SkinsPage"] = typeof(SkinsPage),
             ["EmotesPage"] = typeof(EmotesPage),
             ["PickaxesPage"] = typeof(PickaxesPage),
@@ -52,7 +53,7 @@ namespace UFMT
             SendMessage(hWnd, WM_SETICON, (IntPtr)ICON_SMALL, ico.Handle);
             SetupPackagedConsole();
             ExtendsContentIntoTitleBar = true;
-            this.Title = "UFMT";
+            this.Title = "EVO AUTO PORTER";
             SetSnowEnabled(App.Settings.SnowEnabled);
             SettingsData.SnowChanged += SetSnowEnabled;
         }
@@ -61,7 +62,6 @@ namespace UFMT
             SnowCanvas.Loaded += (_, _) =>
             {
                 if (_flakes.Count > 0) return;
-
                 for (int i = 0; i < 75; i++)
                 {
                     double size = _rng.Next(2, 6);
@@ -75,65 +75,37 @@ namespace UFMT
                     Canvas.SetLeft(flake, _rng.NextDouble() * Math.Max(SnowCanvas.ActualWidth, 800));
                     Canvas.SetTop(flake, _rng.NextDouble() * Math.Max(SnowCanvas.ActualHeight, 600));
                     SnowCanvas.Children.Add(flake);
-
-                    _flakes.Add((
-                        flake,
-                        _rng.NextDouble() * 1.5 + 0.7,
-                        _rng.NextDouble() * 0.8 + 0.2,
-                        _rng.NextDouble() * Math.PI * 2
-                    ));
+                    _flakes.Add((flake, _rng.NextDouble() * 1.5 + 0.7, _rng.NextDouble() * 0.8 + 0.2, _rng.NextDouble() * Math.PI * 2));
                 }
-
                 _snowTimer.Tick += (_, _) =>
                 {
                     double w = SnowCanvas.ActualWidth;
                     double h = SnowCanvas.ActualHeight;
                     if (w <= 0 || h <= 0) return;
-
                     for (int i = 0; i < _flakes.Count; i++)
                     {
                         var (flake, speed, drift, phase) = _flakes[i];
                         double x = Canvas.GetLeft(flake) + Math.Sin(phase) * drift;
                         double y = Canvas.GetTop(flake) + speed;
-
-                        if (y > h)
-                        {
-                            y = -10;
-                            x = _rng.NextDouble() * w;
-                        }
-
+                        if (y > h) { y = -10; x = _rng.NextDouble() * w; }
                         Canvas.SetLeft(flake, x);
                         Canvas.SetTop(flake, y);
                         _flakes[i] = (flake, speed, drift, phase + 0.03);
                     }
                 };
-
                 _snowTimer.Start();
             };
         }
-
         private bool _snowInitialized;
-
         private void SetSnowEnabled(bool enabled)
         {
             if (enabled)
             {
                 SnowCanvas.Visibility = Visibility.Visible;
-                if (!_snowInitialized)
-                {
-                    _snowInitialized = true;
-                    StartSnow();
-                }
-                else
-                {
-                    _snowTimer.Start();
-                }
+                if (!_snowInitialized) { _snowInitialized = true; StartSnow(); }
+                else _snowTimer.Start();
             }
-            else
-            {
-                _snowTimer.Stop();
-                SnowCanvas.Visibility = Visibility.Collapsed;
-            }
+            else { _snowTimer.Stop(); SnowCanvas.Visibility = Visibility.Collapsed; }
         }
         private void SetupPackagedConsole()
         {
@@ -145,38 +117,28 @@ namespace UFMT
                     if (stdOutputHandle != IntPtr.Zero && stdOutputHandle != new IntPtr(-1))
                     {
                         var stream = new FileStream(stdOutputHandle, FileAccess.Write);
-                        var writer = new StreamWriter(stream, System.Console.OutputEncoding)
-                        {
-                            AutoFlush = true
-                        };
+                        var writer = new StreamWriter(stream, System.Console.OutputEncoding) { AutoFlush = true };
                         Console.SetOut(writer);
                         Console.SetError(writer);
                     }
-                    Console.Title = "UFMT Debug Console";
+                    Console.Title = "EVO AUTO PORTER Debug Console";
                     Console.WriteLine("[System] Packaged Debug Console Initialized.");
                     IntPtr consoleHwnd = GetConsoleWindow();
                     SendMessage(consoleHwnd, WM_SETICON, (IntPtr)ICON_BIG, ico.Handle);
                     SendMessage(consoleHwnd, WM_SETICON, (IntPtr)ICON_SMALL, ico.Handle);
                 }
             }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"Console Init Error: {ex.Message}");
-            }
+            catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Console Init Error: {ex.Message}"); }
         }
         private void NavView_Loaded(object sender, RoutedEventArgs e)
         {
-            string savedTag = AppSettings.GetValue("LastPage", "SkinsPage");
+            string savedTag = AppSettings.GetValue("LastPage", "DashboardPage");
             if (!PageMap.TryGetValue(savedTag, out Type targetPage))
             {
-                savedTag = "SkinsPage";
-                targetPage = typeof(SkinsPage);
+                savedTag = "DashboardPage";
+                targetPage = typeof(DashboardPage);
             }
-
-            var item = NavView.MenuItems
-                .OfType<NavigationViewItem>()
-                .FirstOrDefault(i => i.Tag?.ToString() == savedTag);
-
+            var item = NavView.MenuItems.OfType<NavigationViewItem>().FirstOrDefault(i => i.Tag?.ToString() == savedTag);
             NavView.SelectedItem = item ?? (savedTag == "SettingsPage" ? NavView.SettingsItem : NavView.MenuItems[0]);
             ContentFrame.Navigate(targetPage);
         }
@@ -184,7 +146,6 @@ namespace UFMT
         {
             var options = new FindNextElementOptions { SearchRoot = this.Content };
             FocusManager.TryMoveFocus(FocusNavigationDirection.Next, options);
-
             if (args.IsSettingsInvoked)
             {
                 AppSettings.SetValue("LastPage", "SettingsPage");
@@ -196,5 +157,6 @@ namespace UFMT
                 ContentFrame.Navigate(targetPage);
             }
         }
+        public void NavigateTo(Type pageType) => ContentFrame.Navigate(pageType);
     }
 }
