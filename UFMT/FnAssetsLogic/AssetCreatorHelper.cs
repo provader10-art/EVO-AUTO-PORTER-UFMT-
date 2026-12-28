@@ -31,7 +31,8 @@ namespace UFMT.FnAssetsLogic
 
         internal static string ResolveRarityCodename(string rarity, FnVersion fnVersion)
         {
-            if (rarity == "Unattainable (Impossible T7)") return "Unattainable";
+            bool usesLegacyRarityNames = fnVersion != null &&
+                (fnVersion.Name == "8.51" || fnVersion.Name == "9.10" || fnVersion.Name == "9.41");
 
             // Custom EVO rarities must resolve to their configured Unreal enum codename
             // on every supported Fortnite version, not only legacy enum layouts.
@@ -41,8 +42,9 @@ namespace UFMT.FnAssetsLogic
                     return customRarity.QualityCodename;
             }
 
-            bool usesLegacyRarityNames = fnVersion != null &&
-                (fnVersion.Name == "8.51" || fnVersion.Name == "9.10" || fnVersion.Name == "9.41");
+            // Older Fortnite enum layouts use Epic as the stored value for this UI label.
+            if (rarity == "Unattainable (Impossible T7)")
+                return usesLegacyRarityNames ? "Epic" : "Unattainable";
 
             if (usesLegacyRarityNames && RarityCodenames.TryGetValue(rarity, out string legacyCodename))
                 return legacyCodename;
